@@ -25,6 +25,27 @@ export interface BlocksHeroSection extends Struct.ComponentSchema {
   };
 }
 
+export interface LayoutFooter extends Struct.ComponentSchema {
+  collectionName: 'components_layout_footers';
+  info: {
+    displayName: 'Footer';
+  };
+  attributes: {
+    text: Schema.Attribute.String;
+  };
+}
+
+export interface LayoutHeader extends Struct.ComponentSchema {
+  collectionName: 'components_layout_headers';
+  info: {
+    displayName: 'Header';
+  };
+  attributes: {
+    ctaButton: Schema.Attribute.Component<'shared.link', false>;
+    logoText: Schema.Attribute.String;
+  };
+}
+
 export interface SharedFeature extends Struct.ComponentSchema {
   collectionName: 'components_shared_features';
   info: {
@@ -116,6 +137,8 @@ declare module '@strapi/strapi' {
     export interface ComponentSchemas {
       'blocks.features-section': BlocksFeaturesSection;
       'blocks.hero-section': BlocksHeroSection;
+      'layout.footer': LayoutFooter;
+      'layout.header': LayoutHeader;
       'shared.feature': SharedFeature;
       'shared.link': SharedLink;
       'shared.media': SharedMedia;
